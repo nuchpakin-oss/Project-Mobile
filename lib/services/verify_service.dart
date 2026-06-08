@@ -3,9 +3,9 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 class VerifyService {
-  static const String baseUrl = 'http://192.168.1.162:3000/api/verify';
+  // static const String baseUrl = 'http://172.20.10.2:3000/api/verify';
   // static const String baseUrl = 'https://192.168.1.162:3000/api/verify';
-
+  static const String baseUrl = 'http://localhost:3000/api/verify';
 
   static Future<List<dynamic>> getVerifyItems(String type) async {
     final prefs = await SharedPreferences.getInstance();

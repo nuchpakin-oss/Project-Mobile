@@ -3,8 +3,8 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 class UserService {
-  // static const String baseUrl = 'http://localhost:3000/api/users';
-  static const String baseUrl = 'http://192.168.1.162:3000/api/users';
+  static const String baseUrl = 'http://localhost:3000/api/users';
+  // static const String baseUrl = 'http://172.20.10.2:3000/api/users';
 
 
   static Future<List<dynamic>> getUsers({

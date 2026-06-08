@@ -3,8 +3,8 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 class DashboardService {
-  // static const String baseUrl = 'http://localhost:3000/api/dashboard';
-  static const String baseUrl = 'http://192.168.1.162:3000/api/dashboard';
+  static const String baseUrl = 'http://localhost:3000/api/dashboard';
+  // static const String baseUrl = 'http://172.20.10.2:3000/api/dashboard';
 
   static Future<Map<String, dynamic>> _getJson(String endpoint) async {
     final prefs = await SharedPreferences.getInstance();

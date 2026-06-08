@@ -138,7 +138,8 @@ class _ReviewsPageState extends State<ReviewsPage> {
 }
 
 class ReviewsApi {
-  static const String baseUrl = 'http://192.168.1.162:3000/api/reviews';
+  // static const String baseUrl = 'http://172.20.10.2:3000/api/reviews';
+    static const String baseUrl = 'http://localhost:3000/api/reviews';
 
   static Future<List<Map<String, dynamic>>> getReviews() async {
     final prefs = await SharedPreferences.getInstance();

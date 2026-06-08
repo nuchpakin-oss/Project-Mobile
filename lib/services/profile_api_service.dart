@@ -3,8 +3,8 @@ import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 
 class AppConfig {
-  // static const String baseUrl = 'http://localhost:3000/api';
-  static const String baseUrl = 'http://192.168.1.162:3000/api';
+  static const String baseUrl = 'http://localhost:3000/api';
+  // static const String baseUrl = 'http://172.20.10.2:3000/api';
 }
 
 double _toDouble(dynamic v) {

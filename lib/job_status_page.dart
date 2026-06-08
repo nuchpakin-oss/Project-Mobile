@@ -82,11 +82,11 @@ class _JobStatusPageState extends State<JobStatusPage> {
     }
 
     if (raw.startsWith('/uploads/')) {
-      return 'http://192.168.1.162:3000$raw';
+      return 'http://localhost:3000$raw';
     }
 
     if (raw.startsWith('uploads/')) {
-      return 'http://192.168.1.162:3000/$raw';
+      return 'http://localhost:3000/$raw';
     }
 
     return 'http://picsum.photos/id/119/600/300';
@@ -300,6 +300,7 @@ class _JobStatusPageState extends State<JobStatusPage> {
 
   Widget _buildInfoTile(IconData icon, String title, String sub) {
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
           padding: const EdgeInsets.all(10),
@@ -309,19 +310,31 @@ class _JobStatusPageState extends State<JobStatusPage> {
           ),
           child: Icon(icon, size: 24, color: const Color(0xFF64748B)),
         ),
+
         const SizedBox(width: 15),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              title,
-              style: const TextStyle(fontSize: 13, color: Colors.grey),
-            ),
-            Text(
-              sub,
-              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
-            ),
-          ],
+
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: const TextStyle(fontSize: 13, color: Colors.grey),
+              ),
+
+              const SizedBox(height: 4),
+
+              Text(
+                sub,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
         ),
       ],
     );

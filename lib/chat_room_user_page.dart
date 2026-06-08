@@ -574,7 +574,7 @@ class UserChatMessage {
 }
 
 class ChatRoomApiService {
-  static const String baseUrl = 'http://192.168.1.162:3000/api/chat-v2';
+  static const String baseUrl = 'http://localhost:3000/api/chat-v2';
 
   static Future<List<UserChatMessage>> getMessages(int conversationId) async {
     final prefs = await SharedPreferences.getInstance();

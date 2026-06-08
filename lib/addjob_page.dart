@@ -107,7 +107,7 @@ class _AddJobPageState extends State<AddJobPage> {
 
   Future<String> _getGoogleFormattedAddress(LatLng pos) async {
     final url = Uri.parse(
-      'http://192.168.1.162:3000/api/maps/reverse-geocode?lat=${pos.latitude}&lng=${pos.longitude}',
+      'http://172.20.10.2:3000/api/maps/reverse-geocode?lat=${pos.latitude}&lng=${pos.longitude}',
     );
 
     final response = await http.get(url);
@@ -144,7 +144,8 @@ class _AddJobPageState extends State<AddJobPage> {
 
     try {
       final url = Uri.parse(
-        'http://192.168.1.162:3000/api/maps/search-geocode?q=${Uri.encodeComponent(query)}',
+        'http://localhost:3000/api/maps/search-geocode?q=${Uri.encodeComponent(query)}',
+        
       );
 
       final response = await http.get(url);
@@ -741,7 +742,7 @@ class _FullMapPageState extends State<_FullMapPage> {
 
   Future<String> _getGoogleFormattedAddress(LatLng pos) async {
     final url = Uri.parse(
-      'http://192.168.1.162:3000/api/maps/reverse-geocode?lat=${pos.latitude}&lng=${pos.longitude}',
+      'http://localhost:3000/api/maps/reverse-geocode?lat=${pos.latitude}&lng=${pos.longitude}',
     );
 
     final response = await http.get(url);
@@ -778,7 +779,7 @@ class _FullMapPageState extends State<_FullMapPage> {
 
     try {
       final url = Uri.parse(
-        'http://192.168.1.162:3000/api/maps/search-geocode?q=${Uri.encodeComponent(q)}',
+        'http://localhost:3000/api/maps/search-geocode?q=${Uri.encodeComponent(q)}',
       );
 
       final response = await http.get(url);

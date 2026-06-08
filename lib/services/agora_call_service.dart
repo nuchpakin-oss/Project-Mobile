@@ -4,8 +4,8 @@ import 'package:http/http.dart' as http;
 import 'package:permission_handler/permission_handler.dart';
 
 class AgoraCallConfig {
-  // static const String baseUrl = 'http://localhost:3000/api';
-  static const String baseUrl = 'http://192.168.1.162:3000/api';
+  static const String baseUrl = 'http://localhost:3000/api';
+  // static const String baseUrl = 'http://172.20.10.2:3000/api';
 }
 
 class AgoraTokenResponse {

@@ -195,7 +195,8 @@ class _AnnouncementPageState extends State<AnnouncementPage> {
 }
 
 class AnnouncementApi {
-  static const String baseUrl = 'https://192.168.1.162:3000/api/announcements';
+  // static const String baseUrl = 'https://172.20.10.2:3000/api/announcements';
+  static const String baseUrl = 'http://localhost:3000/api/announcements';
 
   static Future<List<Map<String, dynamic>>> getAnnouncements() async {
     final prefs = await SharedPreferences.getInstance();

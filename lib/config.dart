@@ -1,6 +1,6 @@
 class Config {
   // 🔴 เปลี่ยนตรงนี้ที่เดียวพอ
-  static const String baseUrl = 'http://192.168.1.162:3000';
+  static const String baseUrl = 'http://localhost:3000';
 
   // ตัวช่วยต่อ path รูป
   static String getImageUrl(String path) {

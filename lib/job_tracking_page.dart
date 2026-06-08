@@ -29,7 +29,9 @@ class _JobAcceptedDetailPageState extends State<JobAcceptedDetailPage> {
   void initState() {
     super.initState();
     if (widget.job.userId != null) {
-      _futureEmployerProfile = JobApiService.getWorkerProfile(widget.job.userId!);
+      _futureEmployerProfile = JobApiService.getWorkerProfile(
+        widget.job.userId!,
+      );
     }
 
     _canReportAfterSubmit = [
@@ -300,7 +302,9 @@ class _JobAcceptedDetailPageState extends State<JobAcceptedDetailPage> {
         ),
         const SizedBox(height: 10),
         Text(
-          job.description.isNotEmpty ? job.description : 'ไม่มีรายละเอียดเพิ่มเติม',
+          job.description.isNotEmpty
+              ? job.description
+              : 'ไม่มีรายละเอียดเพิ่มเติม',
           style: const TextStyle(
             fontSize: 14,
             height: 1.65,
@@ -317,8 +321,9 @@ class _JobAcceptedDetailPageState extends State<JobAcceptedDetailPage> {
       builder: (context, snapshot) {
         final employer = snapshot.data;
 
-        final employerName =
-            employer?.name.isNotEmpty == true ? employer!.name : 'ผู้จ้างงาน';
+        final employerName = employer?.name.isNotEmpty == true
+            ? employer!.name
+            : 'ผู้จ้างงาน';
         final employerImg = employer?.img ?? '';
         final employerRating = employer?.ratingAvg ?? 0;
         final employerReviewCount = employer?.ratingCount ?? 0;
@@ -394,7 +399,10 @@ class _JobAcceptedDetailPageState extends State<JobAcceptedDetailPage> {
               GestureDetector(
                 onTap: () => _goToChat(job),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFFE8F5E9),
                     borderRadius: BorderRadius.circular(10),
@@ -477,7 +485,9 @@ class _JobAcceptedDetailPageState extends State<JobAcceptedDetailPage> {
                           ),
                           const SizedBox(width: 8),
                           Text(
-                            _canReportAfterSubmit ? 'ส่งงานแล้ว' : 'งานเสร็จสิ้น',
+                            _canReportAfterSubmit
+                                ? 'ส่งงานแล้ว'
+                                : 'งานเสร็จสิ้น',
                             style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w800,
@@ -625,9 +635,7 @@ class _JobAcceptedDetailPageState extends State<JobAcceptedDetailPage> {
                       _showSnack('เปลี่ยนสถานะงานไม่สำเร็จ', Colors.red);
                     }
                   },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: _green,
-                  ),
+                  style: ElevatedButton.styleFrom(backgroundColor: _green),
                   child: const Text(
                     'ยืนยัน',
                     style: TextStyle(color: Colors.white),
@@ -646,11 +654,31 @@ class _JobAcceptedDetailPageState extends State<JobAcceptedDetailPage> {
     final controller = TextEditingController();
 
     final quickOptions = <Map<String, String>>[
-      {'type': 'traveling', 'label': 'กำลังเดินทาง', 'message': 'กำลังเดินทางไปหน้างาน'},
-      {'type': 'arrived', 'label': 'ถึงหน้างานแล้ว', 'message': 'ถึงหน้างานแล้ว'},
-      {'type': 'started', 'label': 'เริ่มงานแล้ว', 'message': 'เริ่มดำเนินงานแล้ว'},
-      {'type': 'in_progress', 'label': 'กำลังดำเนินงาน', 'message': 'กำลังดำเนินงานอยู่'},
-      {'type': 'almost_done', 'label': 'ใกล้เสร็จแล้ว', 'message': 'งานใกล้เสร็จแล้ว'},
+      {
+        'type': 'traveling',
+        'label': 'กำลังเดินทาง',
+        'message': 'กำลังเดินทางไปหน้างาน',
+      },
+      {
+        'type': 'arrived',
+        'label': 'ถึงหน้างานแล้ว',
+        'message': 'ถึงหน้างานแล้ว',
+      },
+      {
+        'type': 'started',
+        'label': 'เริ่มงานแล้ว',
+        'message': 'เริ่มดำเนินงานแล้ว',
+      },
+      {
+        'type': 'in_progress',
+        'label': 'กำลังดำเนินงาน',
+        'message': 'กำลังดำเนินงานอยู่',
+      },
+      {
+        'type': 'almost_done',
+        'label': 'ใกล้เสร็จแล้ว',
+        'message': 'งานใกล้เสร็จแล้ว',
+      },
     ];
 
     showModalBottomSheet(
@@ -753,9 +781,7 @@ class _JobAcceptedDetailPageState extends State<JobAcceptedDetailPage> {
                         _showSnack('อัปเดตสถานะไม่สำเร็จ', Colors.red);
                       }
                     },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: _green,
-                    ),
+                    style: ElevatedButton.styleFrom(backgroundColor: _green),
                     child: const Text(
                       'ส่งอัปเดต',
                       style: TextStyle(color: Colors.white),
@@ -832,9 +858,7 @@ class _JobAcceptedDetailPageState extends State<JobAcceptedDetailPage> {
                       _showSnack('ส่งรายงานไม่สำเร็จ', Colors.red);
                     }
                   },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.red,
-                  ),
+                  style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
                   child: const Text(
                     'ส่งรายงาน',
                     style: TextStyle(color: Colors.white),

@@ -453,11 +453,11 @@ class _MyJobsPageState extends State<MyJobsPage> {
     }
 
     if (raw.startsWith('/uploads/')) {
-      return 'http://192.168.1.162:3000$raw';
+      return 'http://localhost:3000$raw';
     }
 
     if (raw.startsWith('uploads/')) {
-      return 'http://192.168.1.162:3000/$raw';
+      return 'http://localhost:3000/$raw';
     }
 
     return null;

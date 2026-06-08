@@ -111,7 +111,9 @@ router.post('/jobs', upload.single('image'), async (req, res) => {
 
     let imageUrl = '';
     if (req.file) {
-        imageUrl = `https://192.168.1.162:3000/uploads/jobs/${req.file.filename}`;
+      // แก้ไข URL ให้ตรงกับที่เซิร์ฟเวอร์สามารถเข้าถึงได้ (เช่น ใช้ IP แทน localhost)
+        // imageUrl = `https://172.20.10.2:3000/uploads/jobs/${req.file.filename}`;
+        imageUrl = `http://localhost:3000/uploads/jobs/${req.file.filename}`;
     }
 
     const [result] = await db.query(
