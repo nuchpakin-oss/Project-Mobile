@@ -1,3 +1,4 @@
+import 'config.dart';
 import 'package:flutter/material.dart';
 import 'home_page.dart';
 import 'category_page.dart';
@@ -52,11 +53,11 @@ class _JobDetailHiringPageState extends State<JobDetailHiringPage> {
     }
 
     if (raw.startsWith('/uploads/')) {
-      return 'http://localhost:3000$raw';
+      return '${Config.baseUrl}$raw';
     }
 
     if (raw.startsWith('uploads/')) {
-      return 'http://localhost:3000/$raw';
+      return '${Config.baseUrl}/$raw';
     }
 
     return 'http://picsum.photos/id/119/600/300';

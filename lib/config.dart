@@ -1,6 +1,8 @@
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+
 class Config {
-  // 🔴 เปลี่ยนตรงนี้ที่เดียวพอ
-  static const String baseUrl = 'http://localhost:3000';
+  static String get baseUrl =>
+      (dotenv.env['API_BASE_URL'] ?? 'http://localhost:3000').replaceFirst(RegExp(r'\/$'), '');
 
   // ตัวช่วยต่อ path รูป
   static String getImageUrl(String path) {
@@ -10,4 +12,8 @@ class Config {
     }
     return '$baseUrl/$path';
   }
+}
+
+class AppConfig {
+  static String get baseUrl => '${Config.baseUrl}/api';
 }

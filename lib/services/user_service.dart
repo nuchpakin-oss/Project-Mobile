@@ -1,9 +1,10 @@
+import '../config.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 class UserService {
-  static const String baseUrl = 'http://localhost:3000/api/users';
+  static String get baseUrl => '${Config.baseUrl}/api/users';
   // static const String baseUrl = 'http://172.20.10.2:3000/api/users';
 
 

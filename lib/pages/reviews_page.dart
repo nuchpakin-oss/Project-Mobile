@@ -1,3 +1,4 @@
+import '../config.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -138,8 +139,7 @@ class _ReviewsPageState extends State<ReviewsPage> {
 }
 
 class ReviewsApi {
-  // static const String baseUrl = 'http://172.20.10.2:3000/api/reviews';
-    static const String baseUrl = 'http://localhost:3000/api/reviews';
+    static String get baseUrl => '${Config.baseUrl}/api/reviews';
 
   static Future<List<Map<String, dynamic>>> getReviews() async {
     final prefs = await SharedPreferences.getInstance();

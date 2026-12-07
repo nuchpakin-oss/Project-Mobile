@@ -1,3 +1,4 @@
+import 'config.dart';
 import 'package:flutter/material.dart';
 import 'dart:io';
 import 'myjobs_page.dart';
@@ -93,11 +94,11 @@ class JobDetailPage extends StatelessWidget {
     }
 
     if (raw.startsWith('/uploads/')) {
-      return 'http://localhost:3000$raw';
+      return '${Config.baseUrl}$raw';
     }
 
     if (raw.startsWith('uploads/')) {
-      return 'http://localhost:3000/$raw';
+      return '${Config.baseUrl}/$raw';
     }
 
     return null;

@@ -1,3 +1,4 @@
+import '../config.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -5,7 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class AuthService {
   // Android Emulator ใช้ 10.0.2.2
   // Chrome ใช้ localhost
-  static const String baseUrl = 'http://localhost:3000/api/auth';
+  static String get baseUrl => '${Config.baseUrl}/api/auth';
   // ถ้าใช้ Android emulator:
   // static const String baseUrl = 'http://172.20.10.2:3000/api/auth';
 

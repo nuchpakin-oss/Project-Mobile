@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'pages/profile_page.dart';
 import 'pages/edit_profile_page.dart';
 import 'pages/earnings_page.dart';
@@ -31,7 +32,9 @@ import 'payment_success_page.dart';
 import 'services/auth_service.dart';
 import 'services/job_api_service.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load(fileName: '.env');
   runApp(const MyApp());
 }
 

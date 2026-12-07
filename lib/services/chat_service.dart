@@ -1,9 +1,10 @@
+import '../config.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AnnouncementService {
-  static const String baseUrl = 'http://localhost:3000/api/announcements';
+  static String get baseUrl => '${Config.baseUrl}/api/announcements';
   // static const String baseUrl = 'http://172.20.10.2:3000/api/announcements';
 
   static Future<String> _getToken() async {

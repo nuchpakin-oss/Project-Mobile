@@ -1,9 +1,10 @@
+import '../config.dart';
 import 'dart:convert';
 import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 
 class JobApiService {
-  static const String baseUrl = 'http://localhost:3000/api';
+  static String get baseUrl => '${Config.baseUrl}/api';
   // Android Emulator:
   // static const String baseUrl = 'http://172.20.10.2:3000/api';
 

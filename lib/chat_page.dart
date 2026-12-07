@@ -1,3 +1,4 @@
+import 'config.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -414,7 +415,7 @@ class ChatListItem {
 }
 
 class ChatApiService {
-  static const String baseUrl = 'http://localhost:3000/api/chat-v2';
+  static String get baseUrl => '${Config.baseUrl}/api/chat-v2';
 
   static Future<List<ChatListItem>> getConversations() async {
     final prefs = await SharedPreferences.getInstance();

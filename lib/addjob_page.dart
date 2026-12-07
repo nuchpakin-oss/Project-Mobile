@@ -1,3 +1,4 @@
+import 'config.dart';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -107,7 +108,7 @@ class _AddJobPageState extends State<AddJobPage> {
 
   Future<String> _getGoogleFormattedAddress(LatLng pos) async {
     final url = Uri.parse(
-      'http://172.20.10.2:3000/api/maps/reverse-geocode?lat=${pos.latitude}&lng=${pos.longitude}',
+      '${Config.baseUrl}/api/maps/reverse-geocode?lat=${pos.latitude}&lng=${pos.longitude}',
     );
 
     final response = await http.get(url);
@@ -144,8 +145,7 @@ class _AddJobPageState extends State<AddJobPage> {
 
     try {
       final url = Uri.parse(
-        'http://localhost:3000/api/maps/search-geocode?q=${Uri.encodeComponent(query)}',
-        
+        '${Config.baseUrl}/api/maps/search-geocode?q=${Uri.encodeComponent(query)}',
       );
 
       final response = await http.get(url);
@@ -742,7 +742,7 @@ class _FullMapPageState extends State<_FullMapPage> {
 
   Future<String> _getGoogleFormattedAddress(LatLng pos) async {
     final url = Uri.parse(
-      'http://localhost:3000/api/maps/reverse-geocode?lat=${pos.latitude}&lng=${pos.longitude}',
+      '${Config.baseUrl}/api/maps/reverse-geocode?lat=${pos.latitude}&lng=${pos.longitude}',
     );
 
     final response = await http.get(url);
@@ -779,7 +779,7 @@ class _FullMapPageState extends State<_FullMapPage> {
 
     try {
       final url = Uri.parse(
-        'http://localhost:3000/api/maps/search-geocode?q=${Uri.encodeComponent(q)}',
+        '${Config.baseUrl}/api/maps/search-geocode?q=${Uri.encodeComponent(q)}',
       );
 
       final response = await http.get(url);

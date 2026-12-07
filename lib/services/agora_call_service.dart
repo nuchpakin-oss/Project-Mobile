@@ -1,10 +1,11 @@
+import '../config.dart';
 import 'dart:convert';
 import 'package:agora_rtc_engine/agora_rtc_engine.dart';
 import 'package:http/http.dart' as http;
 import 'package:permission_handler/permission_handler.dart';
 
 class AgoraCallConfig {
-  static const String baseUrl = 'http://localhost:3000/api';
+  static String get baseUrl => '${Config.baseUrl}/api';
   // static const String baseUrl = 'http://172.20.10.2:3000/api';
 }
 
