@@ -5,6 +5,8 @@ import 'category_page.dart';
 import 'myjobs_page.dart';
 import 'worker_profile_page.dart';
 import 'job_progress_page.dart';
+import 'chat_page.dart';
+import 'pages/profile_page.dart';
 import 'services/job_api_service.dart';
 
 class JobDetailHiringPage extends StatefulWidget {
@@ -500,14 +502,20 @@ class _JobDetailHiringPageState extends State<JobDetailHiringPage> {
             Icons.chat_bubble_outline,
             'ข้อความ',
             false,
-            onTap: () {},
+            onTap: () => Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (context) => const ChatPage()),
+            ),
           ),
           _navItem(
             context,
             Icons.person_outline,
             'โปรไฟล์',
             false,
-            onTap: () {},
+            onTap: () => Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (context) => const ProfilePage()),
+            ),
           ),
         ],
       ),

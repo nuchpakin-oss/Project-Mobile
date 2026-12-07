@@ -26,6 +26,14 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>แอปต้องใช้กล้องเพื่อถ่ายรูปประกอบงานและโปรไฟล์</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>แอปต้องใช้ตำแหน่งเพื่อเลือกสถานที่ปฏิบัติงาน</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>แอปต้องใช้ไมโครโฟนสำหรับการโทรด้วยเสียง</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>แอปต้องเข้าถึงรูปภาพเพื่อแนบรูปประกอบงานและโปรไฟล์</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
